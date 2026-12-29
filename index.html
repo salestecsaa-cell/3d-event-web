@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Argent event studio</title>
+<meta name="claude:search" content="A 3D scroll website for an event management company. Scrolling flies a camera through a night garden wedding, a stadium concert and a 360 degree LED room, then shows how the work runs and an enquiry form. Charcoal and silver, minimal. Also: event agency landing page, 3D event portfolio.">
+<meta name="description" content="Weddings, concerts and corporate LED events, planned and produced by one team.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#141517">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Tenor+Sans&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage" aria-hidden="true"></div>
+<div id="veil" aria-hidden="true"></div>
+
+<nav aria-label="Main">
+  <a class="brand" href="#weddings" data-t="name">Argent</a>
+  <a class="opt" href="#weddings">Weddings</a>
+  <a class="opt" href="#concerts">Concerts</a>
+  <a class="opt" href="#corporate">Corporate</a>
+  <a href="#enquire">Enquire</a>
+</nav>
+
+<main>
+  <section class="venue" id="weddings" aria-label="Weddings">
+    <div class="hold first" style="top:0"><div class="panel">
+      <h1>Walk in before it is built.</h1>
+      <p>We plan and produce weddings, concerts and corporate events. Scroll to step inside all three.</p>
+      <div class="row"><a class="btn" href="#enquire">Plan an event</a><span id="load" role="status"></span></div>
+    </div></div>
+    <div class="hold" style="top:34%"><div class="panel">
+      <h2>Weddings</h2>
+      <p>From the gate to the mandap, every step your guests take is designed: what they see first, where they sit, how the light falls at the vows.</p>
+    </div></div>
+    <div class="hold" style="top:66%"><div class="panel">
+      <h3>The part guests remember, and the part they never see</h3>
+      <ul><li>Venue, décor and floral design</li><li>Mandap, stage and lighting</li><li>Catering, guest travel and stays</li><li>Family schedule, ceremony by ceremony</li></ul>
+    </div></div>
+  </section>
+
+  <section class="venue" id="concerts" aria-label="Concerts and live shows">
+    <div class="hold" style="top:12%"><div class="panel">
+      <h2>Concerts and live shows</h2>
+      <p>Stage, sound, screens and crowd, run as one show. The back row should feel it as much as the front.</p>
+    </div></div>
+    <div class="hold" style="top:52%"><div class="panel">
+      <h3>Built overnight, tested by noon, loud by eight</h3>
+      <ul><li>Stage, truss and rigging</li><li>Sound, lighting and LED screens</li><li>Artist hospitality and technical riders</li><li>Permits, barricades and crowd safety</li></ul>
+    </div></div>
+  </section>
+
+  <section class="venue" id="corporate" aria-label="Corporate and LED events">
+    <div class="hold" style="top:12%"><div class="panel">
+      <h2>Corporate and LED events</h2>
+      <p>Launches, summits and award nights where the whole room becomes your screen.</p>
+    </div></div>
+    <div class="hold" style="top:50%"><div class="panel">
+      <h3>Your message, all the way around the room</h3>
+      <ul><li>Product launches and conferences</li><li>360° LED walls and stage content</li><li>Registration, seating and hospitality</li><li>Show calling and live streaming</li></ul>
+    </div></div>
+  </section>
+
+  <section class="solid" id="work">
+    <h2>How an event comes together</h2>
+    <p class="lead">One producer stays with you from the first call until the last truck leaves.</p>
+    <ol>
+      <li><h3>Brief</h3><p>You tell us the date, the guests, the budget and the one thing that must go right.</p></li>
+      <li><h3>Design</h3><p>We draw the venue, the look and the guest route so you can see it before you pay for it.</p></li>
+      <li><h3>Quote</h3><p>You get every cost line by line, with what is fixed and what can still change.</p></li>
+      <li><h3>Build</h3><p>Vendors, permits and rehearsals run on one schedule that you can check any day.</p></li>
+      <li><h3>Show day</h3><p>Our crew runs the floor. You are a guest at your own event.</p></li>
+    </ol>
+  </section>
+
+  <section class="solid" id="enquire">
+    <div>
+      <h2>Tell us the date</h2>
+      <p class="lead">Even a rough month is enough to start.</p>
+      <dl>
+        <dt>Call</dt><dd><a data-t="phone" data-h="tel"></a></dd>
+        <dt>Email</dt><dd><a data-t="email" data-h="mail"></a></dd>
+        <dt>Instagram</dt><dd data-t="instagram"></dd>
+        <dt>Based in</dt><dd data-t="city"></dd>
+      </dl>
+      <p class="note" id="sample">Sample name and contact details, to be replaced before launch.</p>
+    </div>
+    <form id="form">
+      <label for="f-name">Your name<input id="f-name" name="name" autocomplete="name" required></label>
+      <label for="f-phone">Phone or email<input id="f-phone" name="contact" required></label>
+      <label for="f-type">Event<select id="f-type" name="type"><option>Wedding</option><option>Concert or live show</option><option>Corporate or LED event</option></select></label>
+      <label for="f-date">Date<input id="f-date" name="date" type="date"></label>
+      <label for="f-city">City<input id="f-city" name="city"></label>
+      <label for="f-guests">Guests, roughly<input id="f-guests" name="guests" inputmode="numeric"></label>
+      <label class="wide" for="f-msg">Anything we should know<textarea id="f-msg" name="msg"></textarea></label>
+      <div class="wide"><button class="btn" type="submit">Write my enquiry</button></div>
+      <div class="wide" id="out" hidden role="status">
+        <pre id="msg"></pre>
+        <div class="row"><a class="btn" id="wa" hidden>Send on WhatsApp</a><button class="btn line" type="button" id="copy">Copy message</button></div>
+      </div>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <p class="big" data-t="name">Argent</p>
+  <small>3D models, simplified and relit for this site: "Coldplay AHFOD Tour Stage with Stadium" by <a href="https://sketchfab.com/3d-models/coldplay-ahfod-tour-stage-with-stadium-22606aca357c4b7d9a3dc9af4f74040b">TyranWolf</a> and "HdD Showroom 360° LED" by <a href="https://sketchfab.com/3d-models/hdd-showroom-360-led-lucid-dreams-echoes-ii-b99f725f6fa74f4a909acf37849f680e">MWintersberger</a>, both <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Used as illustrations; no link to the original events, artists or venues.</small>
+</footer>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"}}</script>
+<script type="module" src="page.js"></script>
+<script type="module" src="scene.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
